@@ -1,0 +1,22 @@
+1 ICON "../../assets/veyra.ico"
+1 VERSIONINFO
+FILEVERSION 0,3,1,0
+PRODUCTVERSION 0,3,1,0
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "ProductName", "Veyra"
+   VALUE "FileDescription", "Veyra"
+   VALUE "FileVersion", "0.3.1"
+   VALUE "ProductVersion", "0.3.1"
+   VALUE "OriginalFilename", "veyra.exe"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

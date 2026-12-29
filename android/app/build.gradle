@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' version '8.10.1' }
+android {
+ namespace 'dev.veyra.client'
+ compileSdk 36
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ defaultConfig {
+   applicationId 'dev.veyra.client'
+   minSdk 28
+   targetSdk 35
+   versionCode 5
+   versionName '0.3.1'
+   ndk { abiFilters 'arm64-v8a' }
+ }
+ sourceSets.main.assets.srcDir(layout.buildDirectory.dir('notices'))
+ tasks.register("copyNotices", Copy) {
+    into(layout.buildDirectory.dir('notices/licenses'))
+    from('../../LICENSE', '../../THIRD_PARTY_NOTICES','../../assets/fonts/onest/OFL.txt','../../assets/map/SOURCE.md')
+    from('../../assets/icons/LICENSE') { rename { 'Lucide.txt' } }
+    from('../../vendor/amneziawg-go/LICENSE') { rename { 'AmneziaWG.txt' } }
+ }
+ preBuild.dependsOn copyNotices
+ packaging { jniLibs { useLegacyPackaging = true } }
+}

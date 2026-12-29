@@ -1,0 +1,60 @@
+Veyra 0.3.1
+
+The source tree and the binary packages are local development artifacts. Review all dependency notices, provide corresponding source and verify redistribution terms before publication.
+
+ryNet
+https://github.com/yzewe/ryNet/tree/72ce6b8d56fb25a7a9f11120a0456ee074135b28
+GPL-3.0-or-later. See vendor/rynet/LICENSE and LICENSE.
+Veyra uses a modified subset of the Rust workspace under vendor/rynet. It also adapts the subscription fetcher and metadata in crates/core/src/fetch.rs and store.rs. Local changes include the desktop helper build, interface identity, route integration and loading pinned geographic data. No ryNet desktop GUI is shipped.
+The vendored dependency patches in vendor/rynet/vendor retain their own upstream licenses. The dependency versions used in this build are recorded in Cargo.lock. This file is not a comprehensive third-party license audit.
+
+Onest
+Copyright 2021 The Onest Project Authors. https://github.com/googlefonts/onest
+SIL Open Font License 1.1. See assets/fonts/onest/OFL.txt.
+
+Lucide
+https://lucide.dev/   lucide-static 0.544.0
+ISC and MIT notices are preserved in assets/icons/LICENSE. See assets/icons/SOURCE.md for the mask generation procedure.
+
+Natural Earth
+Made with Natural Earth. https://www.naturalearthdata.com/
+Land polygons, 1:50m. Revision and conversion details in assets/map/SOURCE.md. Public domain data. https://www.naturalearthdata.com/about/terms-of-use/
+
+Wintun (Windows packages only)
+Copyright WireGuard LLC. Unmodified x86_64 binary, bundled via the ryNet source tree. Separate Prebuilt Binaries License in packaging/windows/wintun-LICENSE.txt. https://www.wintun.net/
+SHA256 E5DA8447DC2C320EDC0FC52FA01885C103DE8C118481F683643CACC3220DAFCE
+
+Smart routing data (on demand, not in the archive)
+https://github.com/MetaCubeX/meta-rules-dat/tree/a8dc064e04882da27e3fd19c22c4f9498b235c66
+The application can download geoip/ru and geosite/category-ru lists. See crates/core/src/geo.rs.
+
+AmneziaWG
+https://github.com/amnezia-vpn/amneziawg-go/tree/1015ffbe5c7c17b1911521bdd9c8f63b8bfc5c11
+Selected source files with the Veyra adapter and interface selection changes. MIT license in vendor/amneziawg-go/LICENSE. Go module versions and checksums are recorded in go.mod and go.sum. The userspace network stack includes gVisor (Apache-2.0). Review complete dependency notices before distribution.
+
+Country labels
+Natural Earth 1:50m admin 0 countries. See assets/map/SOURCE.md.
+
+Flag images rasterized from flag-icons (https://github.com/lipis/flag-icons), MIT License, Copyright (c) 2013 Panayiotis Lipiridis.
+
+The MIT License (MIT)
+
+Copyright (c) 2013 Panayiotis Lipiridis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

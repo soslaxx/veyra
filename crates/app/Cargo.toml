@@ -1,0 +1,27 @@
+[package]
+name = "veyra"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "veyra_ui"
+crate-type = ["rlib","cdylib"]
+
+[dependencies]
+veyra-core.workspace=true
+veyra-platform.workspace=true
+serde_json.workspace=true
+eframe={version="=0.33.3",default-features=false,features=["wgpu","default_fonts","x11","wayland","android-native-activity"]}
+wgpu="27"
+image={version="0.25",default-features=false,features=["png"]}
+
+[target.'cfg(not(target_os="android"))'.dependencies]
+pollster="0.4"
+rfd="0.15"
+arboard={version="3",default-features=false}
+
+[target.'cfg(target_os="android")'.dependencies]
+android-activity={version="0.6",features=["native-activity"]}
+winit={version="0.30",features=["android-native-activity"]}
+

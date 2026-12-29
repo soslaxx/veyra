@@ -1,0 +1,52 @@
+name: veyra
+arch: amd64
+platform: linux
+version: 0.3.1
+release: 1
+maintainer: Veyra
+description: Veyra desktop client for VPN, system proxy and local proxy.
+license: GPL-3.0-or-later
+contents:
+  - src: target/x86_64-unknown-linux-gnu/debug/veyra
+    dst: /usr/bin/veyra
+    file_info:
+      mode: 0755
+  - src: target/x86_64-unknown-linux-gnu/debug/veyra-helper
+    dst: /usr/libexec/veyra-helper
+    file_info:
+      mode: 0755
+  - src: target/x86_64-unknown-linux-gnu/debug/veyra-awg
+    dst: /usr/libexec/veyra-awg
+    file_info:
+      mode: 0755
+  - src: packaging/linux/veyra.desktop
+    dst: /usr/share/applications/veyra.desktop
+  - src: assets/veyra.png
+    dst: /usr/share/icons/hicolor/256x256/apps/veyra.png
+  - src: README.md
+    dst: /usr/share/doc/veyra/README.md
+  - src: LICENSE
+    dst: /usr/share/doc/veyra/LICENSE
+  - src: vendor/amneziawg-go/LICENSE
+    dst: /usr/share/doc/veyra/AmneziaWG.txt
+  - src: THIRD_PARTY_NOTICES
+    dst: /usr/share/doc/veyra/THIRD_PARTY_NOTICES
+  - src: assets/fonts/onest/OFL.txt
+    dst: /usr/share/doc/veyra/OFL.txt
+  - src: assets/icons/LICENSE
+    dst: /usr/share/doc/veyra/Lucide.txt
+  - src: assets/map/SOURCE.md
+    dst: /usr/share/doc/veyra/NaturalEarth.md
+overrides:
+  deb:
+    depends:
+      - libc6 (>= 2.35)
+      - libsecret-tools
+      - pkexec | policykit-1
+      - iproute2
+  rpm:
+    depends:
+      - glibc >= 2.35
+      - libsecret
+      - polkit
+      - iproute

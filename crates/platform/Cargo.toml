@@ -1,0 +1,25 @@
+[package]
+name = "veyra-platform"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+veyra-core.workspace=true
+serde_json.workspace=true
+serde.workspace=true
+ring.workspace=true
+dirs="6"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace=true
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni="0.21"
+ndk-context="0.1"
+rv-net.workspace=true
+rv-tun.workspace=true
+rv-stats.workspace=true
+rv-host.workspace=true
+rv-tls.workspace=true
+rv-core.workspace=true

@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/app", "crates/core", "crates/helper", "crates/platform"]
+exclude = ["vendor/rynet"]
+default-members = ["crates/app", "crates/helper"]
+
+[workspace.package]
+version = "0.3.1"
+license = "GPL-3.0-or-later"
+edition = "2024"
+
+[workspace.dependencies]
+veyra-core = {path="crates/core"}
+veyra-platform = {path="crates/platform"}
+rv-config = {path="vendor/rynet/rv-config"}
+rv-core = {path="vendor/rynet/rv-core"}
+rv-tun = {path="vendor/rynet/rv-tun"}
+rv-net = {path="vendor/rynet/rv-net"}
+rv-stats = {path="vendor/rynet/rv-stats"}
+rv-tls = {path="vendor/rynet/rv-tls"}
+rv-rules = {path="vendor/rynet/rv-rules"}
+rv-host = {path="vendor/rynet/rv-host"}
+rv-desktop = {path="vendor/rynet/rv-desktop"}
+tokio = {version="=1.53.1",features=["rt","net","time","sync","macros"]}
+serde = {version="1",features=["derive","rc"]}
+serde_json = "1"
+ring = "0.17"
+windows-sys = {version="0.61",features=["Win32_Networking_WinInet","Win32_Foundation","Win32_System_Pipes","Win32_System_IO","Win32_Storage_FileSystem","Win32_Security","Win32_System_Threading","Win32_UI_Shell","Win32_UI_WindowsAndMessaging","Win32_System_Registry","Win32_Security_Cryptography","Win32_System_Memory","Win32_System_SystemInformation"]}
+
+[patch.crates-io]
+quinn-proto = {path="vendor/rynet/vendor/quinn-proto-0.11.18"}
+h2 = {path="vendor/rynet/vendor/h2-0.4.20"}
+rustls = {path="vendor/rynet/vendor/rustls-0.23.45"}
+tokio = {path="vendor/rynet/vendor/tokio-1.53.1"}
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = 3
+strip = true

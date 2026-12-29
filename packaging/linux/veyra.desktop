@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Veyra
+Exec=/usr/bin/veyra
+Icon=veyra
+Categories=Network;
+Terminal=false
